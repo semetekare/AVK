@@ -1,0 +1,7 @@
+# сборка и кэши — в репозиторий не идут
+.cache/
+*.class
+*.o
+matmul-go
+__pycache__/
+*.pyc

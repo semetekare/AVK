@@ -1,0 +1,30 @@
+# Эталон для check.sh: сумма всех элементов и c[7][7] матрицы 16x16,
+# посчитанной из целых чисел a[i][j] = (7i + 3j) mod 10, b[i][j] = (5i + 11j) mod 10.
+# На целых числах сложение точное, поэтому все реализации обязаны совпасть.
+python ijk 79840.0 348.0
+python ikj 79840.0 348.0
+python jik 79840.0 348.0
+python jki 79840.0 348.0
+python kij 79840.0 348.0
+python kji 79840.0 348.0
+python opt_ikj_local 79840.0 348.0
+python opt_ikj_tiled 79840.0 348.0
+python opt_dot_transposed 79840.0 348.0
+java ijk 79840.0 348.0
+java ikj 79840.0 348.0
+java jik 79840.0 348.0
+java jki 79840.0 348.0
+java kij 79840.0 348.0
+java kji 79840.0 348.0
+java flat 79840.0 348.0
+java tile 79840.0 348.0
+java dot 79840.0 348.0
+go ijk 79840.0 348.0
+go ikj 79840.0 348.0
+go jik 79840.0 348.0
+go jki 79840.0 348.0
+go kij 79840.0 348.0
+go kji 79840.0 348.0
+go flat 79840.0 348.0
+go tile 79840.0 348.0
+go dot 79840.0 348.0
