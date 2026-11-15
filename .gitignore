@@ -3,5 +3,6 @@
 *.class
 *.o
 matmul-go
+bits-go
 __pycache__/
 *.pyc

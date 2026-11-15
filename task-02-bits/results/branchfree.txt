@@ -1,0 +1,86 @@
+== девять функций: переходы в теле
+функция        python          java            go v1           go v3          
+-------------- --------------- --------------- --------------- ---------------
+bswap32        чисто (31)      чисто (24)      чисто (13)      чисто (13)     
+is_pow2        чисто (32)      чисто (27)      чисто (14)      чисто (13)     
+parity32       чисто (28)      чисто (26)      чисто (14)      чисто (14)     
+popcount32     чисто (43)      чисто (32)      чисто (16)      чисто (16)     
+ctz32          чисто (51)      чисто (39)      чисто (21)      чисто (18)     
+clz32          чисто (70)      чисто (64)      чисто (33)      чисто (33)     
+next_pow2      чисто (85)      чисто (77)      чисто (41)      чисто (41)     
+sign_extend    чисто (39)      чисто (26)      чисто (12)      чисто (10)     
+sat_add32      чисто (32)      чисто (41)      чисто (20)      чисто (18)     
+
+чисто 36 из 36
+
+== контроль: заведомо ветвящиеся версии должны дать переход
+переход найден в 36 из 36 ветвящихся версий
+контроль: go v1/hw_popcount32 -> переход: JLS,JEQ,JMP,CALL,CALL,JMP (так и должно быть)
+контроль: go v1/hw_parity32 -> переход: JLS,JEQ,JMP,CALL,CALL,JMP (так и должно быть)
+контроль: go v1/hw_is_pow2 -> переход: JLS,JEQ,JMP,CALL,JNE,CALL,JMP (так и должно быть)
+
+== инструкций в теле функции (Go, включая RET)
+функция        v1     v3    
+-------------- ------ ------
+bswap32        13     13    
+is_pow2        14     13    
+parity32       14     14    
+popcount32     16     16    
+ctz32          21     18    
+clz32          33     33    
+next_pow2      41     41    
+sign_extend    12     10    
+sat_add32      20     18    
+hw_bswap32     2      2     
+hw_is_pow2     28     8     
+hw_parity32    21     3     
+hw_popcount32  20     2     
+hw_ctz32       3      2     
+hw_clz32       9      4     
+
+== расширенный набор: где в дампе v3 стоят нужные инструкции
+POPCNT   hw_is_pow2 (POPCNTQ) hw_popcount32 (POPCNTL) hw_parity32 (POPCNTL) 
+LZCNT    hw_clz32 (LZCNTL) 
+TZCNT    hw_ctz32 (TZCNTL) 
+BSWAP    hw_bswap32 (BSWAPL) 
+BLSR     is_pow2_branchy (BLSRQ) is_pow2 (BLSRQ) 
+BLSI     ctz32 (BLSIL) 
+ANDN     sat_add32 (ANDNQ+ANDNQ) 
+SHLX     sign_extend (SHLXQ) next_pow2 (SHLXQ) sign_extend_branchy (SHLXQ) 
+SHRX     sign_extend (SHRXQ) parity32 (SHRXL) 
+
+== те же инструкции в дампе v1
+POPCNT   hw_is_pow2 (POPCNTQ) hw_popcount32 (POPCNTL) hw_parity32 (POPCNTL) 
+LZCNT    (нет)
+TZCNT    (нет)
+BSWAP    hw_bswap32 (BSWAPL) 
+
+== тела функций, о которых спрашивает задание (одной строкой)
+--- popcount32
+  v1  MOVL SHRL ANDL SUBL MOVL ANDL SHRL ANDL ADDL MOVL SHRL ADDL ANDL IMUL3L SHRL RET 
+  v3  MOVL SHRL ANDL SUBL MOVL ANDL SHRL ANDL ADDL MOVL SHRL ADDL ANDL IMUL3L SHRL RET 
+--- clz32
+  v1  MOVL SHRL ORL MOVL SHRL ORL MOVL SHRL ORL MOVL SHRL ORL MOVL SHRL ORL MOVL SHRL ANDL SUBL MOVL ANDL SHRL ANDL ADDL MOVL SHRL ADDL ANDL IMUL3L SHRL ADDL NEGL RET 
+  v3  MOVL SHRL ORL MOVL SHRL ORL MOVL SHRL ORL MOVL SHRL ORL MOVL SHRL ORL MOVL SHRL ANDL SUBL MOVL ANDL SHRL ANDL ADDL MOVL SHRL ADDL ANDL IMUL3L SHRL ADDL NEGL RET 
+--- ctz32
+  v1  MOVL NEGL ANDL LEAL SHRL ANDL SUBL LEAL MOVL ANDL SHRL ANDL ADDL MOVL SHRL ADDL ANDL IMUL3L SHRL NOP RET 
+  v3  BLSIL LEAL SHRL ANDL SUBL DECL MOVL ANDL SHRL ANDL ADDL MOVL SHRL ADDL ANDL IMUL3L SHRL RET 
+--- bswap32
+  v1  MOVBLZX SHLL MOVL ANDL SHLL ORL MOVL SHRL ANDL ORL SHRL ORL RET 
+  v3  MOVBLZX SHLL MOVL ANDL SHLL ORL MOVL SHRL ANDL ORL SHRL ORL RET 
+--- hw_popcount32
+  v1  CMPQ JLS PUSHQ MOVQ SUBQ MOVBLZX TESTL JEQ POPCNTL JMP NOP CALL ADDQ POPQ RET NOP MOVL CALL MOVL JMP 
+  v3  POPCNTL RET 
+--- hw_clz32
+  v1  XCHGL MOVL LEAQ LEAQ NOP BSRQ ADDQ NEGQ RET 
+  v3  XCHGL LZCNTL NOP RET 
+--- hw_ctz32
+  v1  BTSQ BSFQ RET 
+  v3  TZCNTL RET 
+--- hw_bswap32
+  v1  BSWAPL RET 
+  v3  BSWAPL RET 
+
+дампы: results/asm/go-v1.s, results/asm/go-v3.s, счетчики: results/asm/counts.csv
+
+переходов в девяти функциях нет

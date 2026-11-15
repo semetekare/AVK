@@ -1,0 +1,494 @@
+# bswap32
+ 11           RESUME                   0
+
+ 13           LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP               14 (&=)
+              STORE_FAST               0 (x)
+
+ 15           LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT         255
+              BINARY_OP                1 (&)
+              LOAD_SMALL_INT          24
+              BINARY_OP                3 (<<)
+
+ 16           LOAD_FAST_BORROW         0 (x)
+              LOAD_CONST               1 (65280)
+              BINARY_OP                1 (&)
+              LOAD_SMALL_INT           8
+              BINARY_OP                3 (<<)
+
+ 15           BINARY_OP                7 (|)
+
+ 17           LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           8
+              BINARY_OP                9 (>>)
+              LOAD_CONST               1 (65280)
+              BINARY_OP                1 (&)
+
+ 15           BINARY_OP                7 (|)
+
+ 18           LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT          24
+              BINARY_OP                9 (>>)
+              LOAD_SMALL_INT         255
+              BINARY_OP                1 (&)
+
+ 15           BINARY_OP                7 (|)
+
+ 19           LOAD_GLOBAL              0 (M32)
+
+ 14           BINARY_OP                1 (&)
+              RETURN_VALUE
+
+# is_pow2
+ 22           RESUME                   0
+
+ 24           LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (M64)
+              BINARY_OP               14 (&=)
+              STORE_FAST               0 (x)
+
+ 28           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              BINARY_OP                1 (&)
+              STORE_FAST               1 (d)
+
+ 29           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              UNARY_NEGATIVE
+              BINARY_OP                7 (|)
+              LOAD_GLOBAL              0 (M64)
+              BINARY_OP                1 (&)
+              LOAD_SMALL_INT          63
+              BINARY_OP                9 (>>)
+              STORE_FAST               2 (nz)
+
+ 30           LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (d, d)
+              UNARY_NEGATIVE
+              BINARY_OP                7 (|)
+              LOAD_GLOBAL              0 (M64)
+              BINARY_OP                1 (&)
+              LOAD_SMALL_INT          63
+              BINARY_OP                9 (>>)
+              STORE_FAST               3 (dnz)
+
+ 31           LOAD_FAST_BORROW         2 (nz)
+              LOAD_SMALL_INT           1
+              LOAD_FAST_BORROW         3 (dnz)
+              BINARY_OP               10 (-)
+              BINARY_OP                1 (&)
+              RETURN_VALUE
+
+# parity32
+ 34           RESUME                   0
+
+ 36           LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP               14 (&=)
+              STORE_FAST               0 (x)
+
+ 39           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              LOAD_SMALL_INT          16
+              BINARY_OP                9 (>>)
+              BINARY_OP               25 (^=)
+              STORE_FAST               0 (x)
+
+ 40           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              LOAD_SMALL_INT           8
+              BINARY_OP                9 (>>)
+              BINARY_OP               25 (^=)
+              STORE_FAST               0 (x)
+
+ 41           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              LOAD_SMALL_INT           4
+              BINARY_OP                9 (>>)
+              BINARY_OP               25 (^=)
+              STORE_FAST               0 (x)
+
+ 42           LOAD_CONST               1 (27030)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT          15
+              BINARY_OP                1 (&)
+              BINARY_OP                9 (>>)
+              LOAD_SMALL_INT           1
+              BINARY_OP                1 (&)
+              RETURN_VALUE
+
+# popcount32
+ 45           RESUME                   0
+
+ 47           LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP               14 (&=)
+              STORE_FAST               0 (x)
+
+ 50           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              LOAD_SMALL_INT           1
+              BINARY_OP                9 (>>)
+              LOAD_CONST               1 (1431655765)
+              BINARY_OP                1 (&)
+              BINARY_OP               10 (-)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP                1 (&)
+              STORE_FAST               0 (x)
+
+ 51           LOAD_FAST_BORROW         0 (x)
+              LOAD_CONST               2 (858993459)
+              BINARY_OP                1 (&)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           2
+              BINARY_OP                9 (>>)
+              LOAD_CONST               2 (858993459)
+              BINARY_OP                1 (&)
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP                1 (&)
+              STORE_FAST               0 (x)
+
+ 52           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              LOAD_SMALL_INT           4
+              BINARY_OP                9 (>>)
+              BINARY_OP                0 (+)
+              LOAD_CONST               3 (252645135)
+              BINARY_OP                1 (&)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP                1 (&)
+              STORE_FAST               0 (x)
+
+ 53           LOAD_FAST_BORROW         0 (x)
+              LOAD_CONST               4 (16843009)
+              BINARY_OP                5 (*)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP                1 (&)
+              LOAD_SMALL_INT          24
+              BINARY_OP                9 (>>)
+              RETURN_VALUE
+
+# ctz32
+ 56           RESUME                   0
+
+ 58           LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP               14 (&=)
+              STORE_FAST               0 (x)
+
+ 60           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              UNARY_NEGATIVE
+              BINARY_OP                1 (&)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP                1 (&)
+              STORE_FAST               1 (y)
+
+ 61           LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (y, y)
+              LOAD_SMALL_INT           1
+              BINARY_OP                9 (>>)
+              LOAD_CONST               1 (1431655765)
+              BINARY_OP                1 (&)
+              BINARY_OP               10 (-)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP                1 (&)
+              STORE_FAST               1 (y)
+
+ 62           LOAD_FAST_BORROW         1 (y)
+              LOAD_CONST               2 (858993459)
+              BINARY_OP                1 (&)
+              LOAD_FAST_BORROW         1 (y)
+              LOAD_SMALL_INT           2
+              BINARY_OP                9 (>>)
+              LOAD_CONST               2 (858993459)
+              BINARY_OP                1 (&)
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP                1 (&)
+              STORE_FAST               1 (y)
+
+ 63           LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (y, y)
+              LOAD_SMALL_INT           4
+              BINARY_OP                9 (>>)
+              BINARY_OP                0 (+)
+              LOAD_CONST               3 (252645135)
+              BINARY_OP                1 (&)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP                1 (&)
+              STORE_FAST               1 (y)
+
+ 64           LOAD_FAST_BORROW         1 (y)
+              LOAD_CONST               4 (16843009)
+              BINARY_OP                5 (*)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP                1 (&)
+              LOAD_SMALL_INT          24
+              BINARY_OP                9 (>>)
+              RETURN_VALUE
+
+# clz32
+ 67           RESUME                   0
+
+ 69           LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP               14 (&=)
+              STORE_FAST               0 (x)
+
+ 72           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              LOAD_SMALL_INT           1
+              BINARY_OP                9 (>>)
+              BINARY_OP               20 (|=)
+              STORE_FAST               0 (x)
+
+ 73           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              LOAD_SMALL_INT           2
+              BINARY_OP                9 (>>)
+              BINARY_OP               20 (|=)
+              STORE_FAST               0 (x)
+
+ 74           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              LOAD_SMALL_INT           4
+              BINARY_OP                9 (>>)
+              BINARY_OP               20 (|=)
+              STORE_FAST               0 (x)
+
+ 75           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              LOAD_SMALL_INT           8
+              BINARY_OP                9 (>>)
+              BINARY_OP               20 (|=)
+              STORE_FAST               0 (x)
+
+ 76           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              LOAD_SMALL_INT          16
+              BINARY_OP                9 (>>)
+              BINARY_OP               20 (|=)
+              STORE_FAST               0 (x)
+
+ 77           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              LOAD_SMALL_INT           1
+              BINARY_OP                9 (>>)
+              LOAD_CONST               1 (1431655765)
+              BINARY_OP                1 (&)
+              BINARY_OP               10 (-)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP                1 (&)
+              STORE_FAST               0 (x)
+
+ 78           LOAD_FAST_BORROW         0 (x)
+              LOAD_CONST               2 (858993459)
+              BINARY_OP                1 (&)
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           2
+              BINARY_OP                9 (>>)
+              LOAD_CONST               2 (858993459)
+              BINARY_OP                1 (&)
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP                1 (&)
+              STORE_FAST               0 (x)
+
+ 79           LOAD_FAST_BORROW_LOAD_FAST_BORROW 0 (x, x)
+              LOAD_SMALL_INT           4
+              BINARY_OP                9 (>>)
+              BINARY_OP                0 (+)
+              LOAD_CONST               3 (252645135)
+              BINARY_OP                1 (&)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP                1 (&)
+              STORE_FAST               0 (x)
+
+ 80           LOAD_SMALL_INT          32
+              LOAD_FAST_BORROW         0 (x)
+              LOAD_CONST               4 (16843009)
+              BINARY_OP                5 (*)
+              LOAD_GLOBAL              0 (M32)
+              BINARY_OP                1 (&)
+              LOAD_SMALL_INT          24
+              BINARY_OP                9 (>>)
+              BINARY_OP               10 (-)
+              RETURN_VALUE
+
+# next_pow2
+ 83           RESUME                   0
+
+ 85           LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (M64)
+              BINARY_OP               14 (&=)
+              STORE_FAST               0 (x)
+
+ 88           LOAD_FAST_BORROW         0 (x)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_GLOBAL              0 (M64)
+              BINARY_OP                1 (&)
+              STORE_FAST               1 (y)
+
+ 89           LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (y, y)
+              LOAD_SMALL_INT           1
+              BINARY_OP                9 (>>)
+              BINARY_OP               20 (|=)
+              STORE_FAST               1 (y)
+
+ 90           LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (y, y)
+              LOAD_SMALL_INT           2
+              BINARY_OP                9 (>>)
+              BINARY_OP               20 (|=)
+              STORE_FAST               1 (y)
+
+ 91           LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (y, y)
+              LOAD_SMALL_INT           4
+              BINARY_OP                9 (>>)
+              BINARY_OP               20 (|=)
+              STORE_FAST               1 (y)
+
+ 92           LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (y, y)
+              LOAD_SMALL_INT           8
+              BINARY_OP                9 (>>)
+              BINARY_OP               20 (|=)
+              STORE_FAST               1 (y)
+
+ 93           LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (y, y)
+              LOAD_SMALL_INT          16
+              BINARY_OP                9 (>>)
+              BINARY_OP               20 (|=)
+              STORE_FAST               1 (y)
+
+ 94           LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (y, y)
+              LOAD_SMALL_INT          32
+              BINARY_OP                9 (>>)
+              BINARY_OP               20 (|=)
+              STORE_FAST               1 (y)
+
+ 95           LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (y, y)
+              LOAD_SMALL_INT           1
+              BINARY_OP                9 (>>)
+              LOAD_CONST               1 (6148914691236517205)
+              BINARY_OP                1 (&)
+              BINARY_OP               10 (-)
+              LOAD_GLOBAL              0 (M64)
+              BINARY_OP                1 (&)
+              STORE_FAST               1 (y)
+
+ 96           LOAD_FAST_BORROW         1 (y)
+              LOAD_CONST               2 (3689348814741910323)
+              BINARY_OP                1 (&)
+              LOAD_FAST_BORROW         1 (y)
+              LOAD_SMALL_INT           2
+              BINARY_OP                9 (>>)
+              LOAD_CONST               2 (3689348814741910323)
+              BINARY_OP                1 (&)
+              BINARY_OP                0 (+)
+              LOAD_GLOBAL              0 (M64)
+              BINARY_OP                1 (&)
+              STORE_FAST               1 (y)
+
+ 97           LOAD_FAST_BORROW_LOAD_FAST_BORROW 17 (y, y)
+              LOAD_SMALL_INT           4
+              BINARY_OP                9 (>>)
+              BINARY_OP                0 (+)
+              LOAD_CONST               3 (1085102592571150095)
+              BINARY_OP                1 (&)
+              LOAD_GLOBAL              0 (M64)
+              BINARY_OP                1 (&)
+              STORE_FAST               1 (y)
+
+ 98           LOAD_SMALL_INT           1
+              LOAD_FAST_BORROW         1 (y)
+              LOAD_CONST               4 (72340172838076673)
+              BINARY_OP                5 (*)
+              LOAD_GLOBAL              0 (M64)
+              BINARY_OP                1 (&)
+              LOAD_SMALL_INT          56
+              BINARY_OP                9 (>>)
+              LOAD_SMALL_INT          63
+              BINARY_OP                1 (&)
+              BINARY_OP                3 (<<)
+              LOAD_GLOBAL              0 (M64)
+              BINARY_OP                1 (&)
+              RETURN_VALUE
+
+# sign_extend
+101           RESUME                   0
+
+103           LOAD_FAST_BORROW         0 (x)
+              LOAD_GLOBAL              0 (M64)
+              BINARY_OP               14 (&=)
+              STORE_FAST               0 (x)
+
+107           LOAD_SMALL_INT           1
+              LOAD_FAST_BORROW         1 (b)
+              LOAD_SMALL_INT           1
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT          63
+              BINARY_OP                1 (&)
+              BINARY_OP                3 (<<)
+              LOAD_GLOBAL              0 (M64)
+              BINARY_OP                1 (&)
+              STORE_FAST               2 (m)
+
+108           LOAD_GLOBAL              0 (M64)
+              LOAD_SMALL_INT          64
+              LOAD_FAST_BORROW         1 (b)
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT          63
+              BINARY_OP                1 (&)
+              BINARY_OP                9 (>>)
+              STORE_FAST               3 (mask)
+
+109           LOAD_FAST_BORROW_LOAD_FAST_BORROW 3 (x, mask)
+              BINARY_OP                1 (&)
+              STORE_FAST               4 (v)
+
+110           LOAD_FAST_BORROW_LOAD_FAST_BORROW 66 (v, m)
+              BINARY_OP               12 (^)
+              LOAD_FAST_BORROW         2 (m)
+              BINARY_OP               10 (-)
+              LOAD_GLOBAL              0 (M64)
+              BINARY_OP                1 (&)
+              STORE_FAST               5 (r)
+
+112           LOAD_FAST_BORROW         5 (r)
+              LOAD_CONST               1 (9223372036854775808)
+              BINARY_OP               12 (^)
+              LOAD_CONST               1 (9223372036854775808)
+              BINARY_OP               10 (-)
+              RETURN_VALUE
+
+# sat_add32
+115           RESUME                   0
+
+119           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (a, b)
+              BINARY_OP                0 (+)
+              STORE_FAST               2 (s)
+
+120           LOAD_CONST               1 (2147483647)
+              STORE_FAST               3 (hi)
+
+121           LOAD_CONST               2 (-2147483648)
+              STORE_FAST               4 (lo)
+
+122           LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (s, hi)
+              LOAD_FAST_BORROW         2 (s)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 35 (s, hi)
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT          63
+              BINARY_OP                9 (>>)
+              UNARY_INVERT
+              BINARY_OP                1 (&)
+              BINARY_OP                0 (+)
+              STORE_FAST               5 (t)
+
+123           LOAD_FAST_BORROW_LOAD_FAST_BORROW 84 (t, lo)
+              LOAD_FAST_BORROW         5 (t)
+              BINARY_OP               10 (-)
+              LOAD_FAST_BORROW_LOAD_FAST_BORROW 69 (lo, t)
+              BINARY_OP               10 (-)
+              LOAD_SMALL_INT          63
+              BINARY_OP                9 (>>)
+              UNARY_INVERT
+              BINARY_OP                1 (&)
+              BINARY_OP                0 (+)
+              STORE_FAST               5 (t)
+
+124           LOAD_FAST_BORROW         5 (t)
+              RETURN_VALUE
+

@@ -1,0 +1,16 @@
+func,v1,v3
+bswap32,13,13
+is_pow2,14,13
+parity32,14,14
+popcount32,16,16
+ctz32,21,18
+clz32,33,33
+next_pow2,41,41
+sign_extend,12,10
+sat_add32,20,18
+hw_bswap32,2,2
+hw_is_pow2,28,8
+hw_parity32,21,3
+hw_popcount32,20,2
+hw_ctz32,3,2
+hw_clz32,9,4
