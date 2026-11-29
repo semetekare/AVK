@@ -1,0 +1,66 @@
+== gcc -O2 -Wall -Wextra -S -masm=intel src/fp_examples.c -o results/asm/fp_examples_x86.s
+== gcc -O2 -Wall -Wextra -mfpmath=387 -S -masm=intel src/fp_examples.c -o results/asm/fp_examples_x87.s
+== gcc -O2 -Wall -Wextra -S -masm=intel src/fma.c -o results/asm/fma_x86.s
+== gcc -O2 -Wall -Wextra -mfma -S -masm=intel src/fma.c -o results/asm/fma_mfma.s
+== gcc -O2 -Wall -Wextra -mfma -ffast-math -S -masm=intel src/fma.c -o results/asm/fma_fast.s
+== gcc -O2 -Wall -Wextra -fno-tree-vectorize -ffp-contract=off -S -masm=intel src/sums.c -o results/asm/sums_x86.s
+== gcc -O2 -Wall -Wextra -ffast-math -S -masm=intel src/sums.c -o results/asm/sums_fast.s
+== gcc -O2 -Wall -Wextra -S -masm=intel src/subnormal.c -o results/asm/subnormal_x86.s
+== gcc -O2 -Wall -Wextra -ffast-math -S -masm=intel src/subnormal.c -o results/asm/subnormal_fast.s
+== clang --target=riscv64-linux-gnu -march=rv64gc -O2 -S src/fp_examples_rv.c -o results/asm/fp_examples_rv.s
+== clang --target=riscv64-linux-gnu -march=rv64gc -O0 -S src/fp_examples_rv.c -o results/asm/fp_examples_rv_O0.s
+
+== проверки
+-- x86-64, SSE
+  есть: f2c: subss
+  есть: f2c: mulss
+  есть: sqrt_demo: cvtsi2ss
+  есть: sqrt_demo: comiss
+  есть: sqrt_demo: sqrtss
+  есть: sqrt_demo: cvttss2si
+  есть: e_const: divsd
+  есть: e_const: addsd
+  есть: e_const: comisd
+  есть: add_ld: fld TBYTE PTR
+  есть: add_ld: faddp st(1), st
+-- x86-64, -mfpmath=387
+  есть: f2c: fsub
+  есть: f2c: fmul
+  есть: sqrt_demo: fsqrt
+  есть: e_const: fdivp
+  есть: e_const: fadd
+  есть: e_const: fcomi
+-- FMA
+  есть: без FMA: mulss
+  есть: без FMA: addss
+  есть: без FMA: mulsd
+  есть: без FMA: addsd
+  нет:  без -mfma нет vfmadd
+  есть: FMA: vfmadd132ss
+  есть: FMA: vfmadd132sd
+  есть: fast-math: vfmadd132ss
+-- суммы
+  нет:  IEEE: без векторизации
+  есть: fast-math: векторизация
+  есть: IEEE: скалярный addss
+  есть: IEEE: скалярный addsd
+-- выброшенный цикл
+  есть: dead_loop без тела цикла (только ret)
+  есть: live_loop: mulss
+  есть: одинаковое число mulss в IEEE и fast-math сборках субнормальных
+-- RISC-V, clang -O2
+  есть: RISC-V: fadd\.d
+  есть: RISC-V: fdiv\.d
+  есть: RISC-V: fle\.d
+  есть: RISC-V: fmul\.s
+  есть: RISC-V: fsqrt\.s
+  есть: RISC-V: fcvt\.w\.s
+  есть: RISC-V: fcvt\.s\.w
+  есть: RISC-V: fsw
+  есть: RISC-V: fmv\.w\.x
+  есть: RISC-V: fld
+  есть: RISC-V: call[[:space:]]+__addtf3
+  есть: RISC-V -O0: flw
+  есть: RISC-V -O0: fsd
+
+все проверки ассемблера прошли

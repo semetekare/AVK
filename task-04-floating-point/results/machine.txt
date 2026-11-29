@@ -1,0 +1,38 @@
+# машина
+Linux archlinux 7.3.5-arch1-1 #1 SMP PREEMPT_DYNAMIC Tue, 17 Nov 2026 22:28:33 +0000 x86_64 GNU/Linux
+CPU(s): 16
+Имя модели: AMD Ryzen 9 7940HS w/ Radeon 780M Graphics
+Thread(s) per core: 2
+Ядер на сокет: 8
+CPU(s) scaling MHz: 79%
+CPU max MHz: 5263.0610
+CPU min MHz: 402.7860
+Флаги: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid overflow_recov succor smca flush_l1d amd_lbr_pmc_freeze
+L1d cache: 256 KiB (8 instances)
+L2 cache: 8 MiB (8 instances)
+L3 cache: 16 MiB (1 instance)
+
+# версии
+gcc (GCC) 16.2.1 20260810
+x86_64-pc-linux-gnu
+clang version 23.1.5
+GNU ld (GNU Binutils) 2.47
+Python 3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]
+taskset из util-linux 2.42.4
+
+# размеры типов и эталоны
+sizeof(float)=4
+sizeof(double)=8
+sizeof(long double)=16
+sizeof(__float128)=16
+__LDBL_MANT_DIG__=64
+__FLT128_MANT_DIG__=113
+
+# RISC-V
+riscv64-linux-gnu-gcc: нет
+qemu-riscv64: нет
+clang --target=riscv64-linux-gnu: работает
+
+# частота сейчас
+cpu MHz		: 3939.224
+taskset: замеры на ядре 4 (сосед по заданию 5 — на 2-3)
