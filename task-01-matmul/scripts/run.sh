@@ -55,6 +55,13 @@ echo "== развертка по размерам"
   done
 } > results/sweep.csv
 
+echo "== замеры C"
+if [[ -n $ONE_CORE ]]; then
+    C_CPU=2 bash scripts/run_c.sh
+else
+    C_CPU= bash scripts/run_c.sh
+fi
+
 echo "== сводка"
 python3 scripts/summarize.py
 

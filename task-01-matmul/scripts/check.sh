@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Быстрая проверка: все три языка считают тестовые матрицы 16x16
+# Быстрая проверка: все четыре языка считают тестовые матрицы 16x16
 # из целых чисел и должны выдать одно и то же.
 # Эталон лежит в tests/expected.txt и посчитан независимо, на бумаге.
 
 set -uo pipefail
+export LC_NUMERIC=C
 cd "$(dirname "$0")/.."
 export GOCACHE="$PWD/../.cache/go-build"
+export PYTHONPYCACHEPREFIX="$PWD/../.cache/pycache"
 mkdir -p ../.cache
 
 fail=0
@@ -27,6 +29,15 @@ echo "== go"
 cat ../.cache/check-go.txt
 
 echo
+echo "== c"
+if gcc -std=c11 -O2 -ffp-contract=off -Wall -Wextra -pedantic c/matmul.c -o ../.cache/matmul-c; then
+    ../.cache/matmul-c check > ../.cache/check-c.txt || fail=1
+    cat ../.cache/check-c.txt
+else
+    fail=1
+fi
+
+echo
 echo "== сверка с эталоном"
 while read -r lang method sum c77; do
     # строки с решеткой - комментарии в expected.txt
@@ -35,6 +46,7 @@ while read -r lang method sum c77; do
         python) f=../.cache/check-python.txt ;;
         java)   f=../.cache/check-java.txt ;;
         go)     f=../.cache/check-go.txt ;;
+        c)      f=../.cache/check-c.txt ;;
     esac
     line=$(grep -E "^${method} +sum=" "$f")
     got_sum=$(echo "$line" | sed -E 's/.*sum=([0-9.]+).*/\1/')
@@ -45,12 +57,7 @@ while read -r lang method sum c77; do
     fi
 done < tests/expected.txt
 
-if grep -q РАСХОЖДЕНИЕ ../.cache/check-*.txt; then
-    echo "есть расхождения при сверке матриц 40x40"
-    fail=1
-fi
-
-if grep -q "РАСХОЖДЕНИЕ" ../.cache/check-python.txt ../.cache/check-java.txt ../.cache/check-go.txt; then
+if grep -q "РАСХОЖДЕНИЕ" ../.cache/check-{python,java,go,c}.txt; then
     echo "есть расхождения при сверке матриц 40x40"
     fail=1
 fi

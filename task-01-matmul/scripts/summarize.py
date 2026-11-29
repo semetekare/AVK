@@ -1,4 +1,4 @@
-"""Сводка по сырым замерам results/matmul.csv.
+"""Сводка по замерам results/matmul.csv и results/c-matmul.csv.
 
     python3 scripts/summarize.py
 
@@ -21,11 +21,17 @@ def rank(method):
 
 def main():
     rows = defaultdict(list)
-    with open("results/matmul.csv") as f:
-        for r in csv.DictReader(f):
-            rows[(r["lang"], r["method"], int(r["n"]))].append(
-                (float(r["seconds"]), float(r["control"]))
-            )
+    for filename in ("results/matmul.csv", "results/c-matmul.csv"):
+        with open(filename) as f:
+            for r in csv.DictReader(f):
+                rows[(r["lang"], r["method"], int(r["n"]))].append(
+                    (float(r["seconds"]), float(r["control"]))
+                )
+
+    for n in sorted({n for lang, _, n in rows if lang == "c"}):
+        controls = {ctrl.hex() for method in ORDER for _, ctrl in rows["c", method, n]}
+        if len(controls) != 1 or any(len(rows["c", method, n]) != 5 for method in ORDER):
+            raise SystemExit(f"C n={n}: неверное число замеров или не совпал control")
 
     out = []
     out.append("| язык | метод | n | медиана, с | разброс | GFLOPS |")
@@ -33,7 +39,7 @@ def main():
 
     keys = sorted(rows, key=lambda k: (k[0], k[2], rank(k[1])))
     with open("results/summary.csv", "w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["lang", "method", "n", "median_seconds", "spread", "gflops", "control"])
         for lang, method, n in keys:
             times = [t for t, _ in rows[(lang, method, n)]]
