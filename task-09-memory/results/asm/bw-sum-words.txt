@@ -1,0 +1,76 @@
+
+../.cache/task09/bw:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000001900 <sum_words>:
+    1900:	48 83 fe 03          	cmp    $0x3,%rsi
+    1904:	0f 86 d6 00 00 00    	jbe    19e0 <sum_words+0xe0>
+    190a:	48 8d 56 fc          	lea    -0x4(%rsi),%rdx
+    190e:	c5 f9 ef c0          	vpxor  %xmm0,%xmm0,%xmm0
+    1912:	48 83 fa 03          	cmp    $0x3,%rdx
+    1916:	0f 86 cc 00 00 00    	jbe    19e8 <sum_words+0xe8>
+    191c:	49 89 d1             	mov    %rdx,%r9
+    191f:	48 89 f8             	mov    %rdi,%rax
+    1922:	49 c1 e9 02          	shr    $0x2,%r9
+    1926:	49 ff c1             	inc    %r9
+    1929:	4d 89 c8             	mov    %r9,%r8
+    192c:	49 d1 e8             	shr    $1,%r8
+    192f:	4c 89 c1             	mov    %r8,%rcx
+    1932:	48 c1 e1 06          	shl    $0x6,%rcx
+    1936:	48 01 f9             	add    %rdi,%rcx
+    1939:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    1940:	62 f1 fd 48 d4 00    	vpaddq (%rax),%zmm0,%zmm0
+    1946:	48 83 c0 40          	add    $0x40,%rax
+    194a:	48 39 c8             	cmp    %rcx,%rax
+    194d:	75 f1                	jne    1940 <sum_words+0x40>
+    194f:	c5 fd 6f c8          	vmovdqa %ymm0,%ymm1
+    1953:	4d 01 c0             	add    %r8,%r8
+    1956:	62 f3 fd 48 3b c0 01 	vextracti64x4 $0x1,%zmm0,%ymm0
+    195d:	c5 f5 d4 c8          	vpaddq %ymm0,%ymm1,%ymm1
+    1961:	4d 39 c8             	cmp    %r9,%r8
+    1964:	74 0a                	je     1970 <sum_words+0x70>
+    1966:	49 c1 e0 05          	shl    $0x5,%r8
+    196a:	c4 a1 75 d4 0c 07    	vpaddq (%rdi,%r8,1),%ymm1,%ymm1
+    1970:	62 f3 fd 28 39 ca 01 	vextracti64x2 $0x1,%ymm1,%xmm2
+    1977:	c4 e3 f9 16 c9 01    	vpextrq $0x1,%xmm1,%rcx
+    197d:	c4 e1 f9 7e c8       	vmovq  %xmm1,%rax
+    1982:	62 f3 f5 28 03 c9 03 	valignq $0x3,%ymm1,%ymm1,%ymm1
+    1989:	c4 c1 f9 7e d0       	vmovq  %xmm2,%r8
+    198e:	48 83 e2 fc          	and    $0xfffffffffffffffc,%rdx
+    1992:	4c 01 c1             	add    %r8,%rcx
+    1995:	c4 c1 f9 7e ca       	vmovq  %xmm1,%r10
+    199a:	48 83 c2 04          	add    $0x4,%rdx
+    199e:	4c 01 d1             	add    %r10,%rcx
+    19a1:	c5 f8 77             	vzeroupper
+    19a4:	48 39 f2             	cmp    %rsi,%rdx
+    19a7:	73 28                	jae    19d1 <sum_words+0xd1>
+    19a9:	4c 8d 4a 01          	lea    0x1(%rdx),%r9
+    19ad:	48 03 04 d7          	add    (%rdi,%rdx,8),%rax
+    19b1:	4c 8d 04 d5 00 00 00 	lea    0x0(,%rdx,8),%r8
+    19b8:	00 
+    19b9:	49 39 f1             	cmp    %rsi,%r9
+    19bc:	73 13                	jae    19d1 <sum_words+0xd1>
+    19be:	48 83 c2 02          	add    $0x2,%rdx
+    19c2:	4a 03 44 07 08       	add    0x8(%rdi,%r8,1),%rax
+    19c7:	48 39 f2             	cmp    %rsi,%rdx
+    19ca:	73 05                	jae    19d1 <sum_words+0xd1>
+    19cc:	4a 03 44 07 10       	add    0x10(%rdi,%r8,1),%rax
+    19d1:	48 01 c8             	add    %rcx,%rax
+    19d4:	c3                   	ret
+    19d5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    19dc:	00 00 00 00 
+    19e0:	31 c9                	xor    %ecx,%ecx
+    19e2:	31 d2                	xor    %edx,%edx
+    19e4:	31 c0                	xor    %eax,%eax
+    19e6:	eb bc                	jmp    19a4 <sum_words+0xa4>
+    19e8:	c5 fd 6f c8          	vmovdqa %ymm0,%ymm1
+    19ec:	45 31 c0             	xor    %r8d,%r8d
+    19ef:	e9 72 ff ff ff       	jmp    1966 <sum_words+0x66>
+
+Disassembly of section .fini:

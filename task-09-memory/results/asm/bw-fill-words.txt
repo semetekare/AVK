@@ -1,0 +1,61 @@
+
+../.cache/task09/bw:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000001d70 <fill_words>:
+    1d70:	49 89 f8             	mov    %rdi,%r8
+    1d73:	48 85 f6             	test   %rsi,%rsi
+    1d76:	0f 84 b9 00 00 00    	je     1e35 <fill_words+0xc5>
+    1d7c:	48 b8 15 7c 4a 7f b9 	movabs $0x9e3779b97f4a7c15,%rax
+    1d83:	79 37 9e 
+    1d86:	48 0f af d0          	imul   %rax,%rdx
+    1d8a:	48 8d 46 ff          	lea    -0x1(%rsi),%rax
+    1d8e:	62 f2 fd 48 7c ca    	vpbroadcastq %rdx,%zmm1
+    1d94:	48 83 f8 06          	cmp    $0x6,%rax
+    1d98:	0f 86 98 00 00 00    	jbe    1e36 <fill_words+0xc6>
+    1d9e:	62 f1 fd 48 6f 25 58 	vmovdqa64 0x1358(%rip),%zmm4        # 3100 <_IO_stdin_used+0x100>
+    1da5:	13 00 00 
+    1da8:	48 89 f7             	mov    %rsi,%rdi
+    1dab:	ba 08 00 00 00       	mov    $0x8,%edx
+    1db0:	4c 89 c0             	mov    %r8,%rax
+    1db3:	48 c1 ef 03          	shr    $0x3,%rdi
+    1db7:	62 f2 fd 48 7c da    	vpbroadcastq %rdx,%zmm3
+    1dbd:	48 89 f9             	mov    %rdi,%rcx
+    1dc0:	48 c1 e1 06          	shl    $0x6,%rcx
+    1dc4:	4c 01 c1             	add    %r8,%rcx
+    1dc7:	62 f1 fd 48 6f c4    	vmovdqa64 %zmm4,%zmm0
+    1dcd:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    1dd4:	00 
+    1dd5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    1ddc:	00 00 00 00 
+    1de0:	62 f1 f5 48 d4 d0    	vpaddq %zmm0,%zmm1,%zmm2
+    1de6:	48 83 c0 40          	add    $0x40,%rax
+    1dea:	62 f1 fd 48 d4 c3    	vpaddq %zmm3,%zmm0,%zmm0
+    1df0:	62 f1 fe 48 7f 50 ff 	vmovdqu64 %zmm2,-0x40(%rax)
+    1df7:	48 39 c1             	cmp    %rax,%rcx
+    1dfa:	75 e4                	jne    1de0 <fill_words+0x70>
+    1dfc:	48 8d 04 fd 00 00 00 	lea    0x0(,%rdi,8),%rax
+    1e03:	00 
+    1e04:	48 39 c6             	cmp    %rax,%rsi
+    1e07:	74 29                	je     1e32 <fill_words+0xc2>
+    1e09:	62 f2 fd 48 7c c0    	vpbroadcastq %rax,%zmm0
+    1e0f:	48 29 c6             	sub    %rax,%rsi
+    1e12:	62 f1 f5 48 d4 cc    	vpaddq %zmm4,%zmm1,%zmm1
+    1e18:	62 f1 f5 48 d4 c8    	vpaddq %zmm0,%zmm1,%zmm1
+    1e1e:	62 f2 fd 48 7c c6    	vpbroadcastq %rsi,%zmm0
+    1e24:	62 f3 fd 48 1e cc 06 	vpcmpnleuq %zmm4,%zmm0,%k1
+    1e2b:	62 d1 fe 49 7f 0c c0 	vmovdqu64 %zmm1,(%r8,%rax,8){%k1}
+    1e32:	c5 f8 77             	vzeroupper
+    1e35:	c3                   	ret
+    1e36:	62 f1 fd 48 6f 25 c0 	vmovdqa64 0x12c0(%rip),%zmm4        # 3100 <_IO_stdin_used+0x100>
+    1e3d:	12 00 00 
+    1e40:	31 c0                	xor    %eax,%eax
+    1e42:	eb c5                	jmp    1e09 <fill_words+0x99>
+
+Disassembly of section .fini:
