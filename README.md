@@ -9,6 +9,10 @@
 | [task-02-bits](task-02-bits/) | битовые функции без ветвлений, ассемблер | Python, Java, Go |
 | [task-03-asm](task-03-asm/) | чтение ассемблера x86-64 и RISC-V | — |
 | [task-04-floating-point](task-04-floating-point/) | плавающая точка IEEE 754, суммы, субнормальные, FMA | C |
+| [task-05-profiling](task-05-profiling/REPORT.md) | профилирование и оптимизация расчёта температуры | C |
+| [task-06-pipeline-ilp](task-06-pipeline-ilp/REPORT.md) | конвейер, суммы и полиномы | C, asm |
+| [task-07-branches](task-07-branches/REPORT.md) | ветвления, бинарный поиск и PGO | C |
+| [task-08-compiler](task-08-compiler/REPORT.md) | оптимизации компилятора, UB и санитайзеры | C, C++ |
 
 В третьем задании своего кода нет: разбирается ассемблер программ из первого
 задания, поэтому там только `REPORT.md`.
@@ -59,6 +63,8 @@ Python 3.12+ с `matplotlib`, JDK 17+, Go 1.21+, GCC, `taskset` из util-linux
 `-lquadmath`) и `clang` с кросс-целью `riscv64-linux-gnu`: им снимается
 RISC-V-листинг, потому что `riscv64-linux-gnu-gcc` в системе нет. Запускать
 RISC-V-код не требуется, только компилировать.
+
+Для заданий 5–8 команды сборки и запуска приведены в отчётах по ссылкам в таблице.
 
 ## Запуск
 
