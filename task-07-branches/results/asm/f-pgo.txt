@@ -1,0 +1,46 @@
+### normal: ядро суммы
+"f_k_sum":
+.LFB15:
+	.cfi_startproc
+	mov	r8, rdi
+	mov	rax, QWORD PTR [rdi]
+	mov	edx, DWORD PTR 8[r8]
+	mov	esi, DWORD PTR 12[r8]
+	mov	rdi, QWORD PTR 8[rax]
+	test	edx, edx
+	cmove	rdi, QWORD PTR [rax]
+	call	"f_sum_if.constprop.0"
+	add	QWORD PTR "bench_sink"[rip], rax
+	mov	QWORD PTR 16[r8], rax
+	ret
+	.cfi_endproc
+.LFE15:
+	.size	"f_k_sum", .-"f_k_sum"
+
+### pgo: то же ядро из бинарника, собранного с профилем
+0000000000002520 <f_k_sum>:
+    2520:	53                   	push   rbx
+    2521:	48 89 fb             	mov    rbx,rdi
+    2524:	48 8b 07             	mov    rax,QWORD PTR [rdi]
+    2527:	83 7f 08 00          	cmp    DWORD PTR [rdi+0x8],0x0
+    252b:	0f 85 84 f1 ff ff    	jne    16b5 <f_k_sum.cold>
+    2531:	48 8b 38             	mov    rdi,QWORD PTR [rax]
+    2534:	8b 73 0c             	mov    esi,DWORD PTR [rbx+0xc]
+    2537:	e8 14 00 00 00       	call   2550 <f_sum_if.constprop.0>
+    253c:	48 01 05 8d 2b 00 00 	add    QWORD PTR [rip+0x2b8d],rax        # 50d0 <bench_sink>
+    2543:	48 89 43 10          	mov    QWORD PTR [rbx+0x10],rax
+    2547:	5b                   	pop    rbx
+    2548:	c3                   	ret
+    2549:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+
+
+### адреса функций: normal против pgo
+функция               normal       pgo
+f_k_sum                      00000000000020c0 0000000000002520
+f_k_absdiff                  0000000000002070 0000000000002590
+f_k_search                   0000000000001fc0 00000000000019c0
+f_k_switch                   0000000000001f60 00000000000025f0
+f_dispatch                   0000000000001bc0 0000000000001af0
+
+### профиль: предупреждения сборки
+предупреждений нет, профиль найден

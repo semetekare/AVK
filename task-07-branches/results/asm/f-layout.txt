@@ -1,0 +1,21 @@
+### размеры функций, normal против pgo
+-- ../../.cache/task07/pgo/bench-normal
+  f_absdiff.constprop.0        86 байт
+  f_k_absdiff                  30 байт
+  f_k_search                   67 байт
+  f_k_sum                      41 байт
+  f_k_switch                   30 байт
+  f_sum_if.constprop.0         39 байт
+-- ../../.cache/task07/pgo/bench
+  f_absdiff.constprop.0        54 байт
+  f_k_absdiff                  32 байт
+  f_k_search                   89 байт
+  f_k_search.cold              9 байт
+  f_k_sum                      41 байт
+  f_k_sum.cold                 9 байт
+  f_k_switch                   32 байт
+  f_sum_if.constprop.0         59 байт
+
+### векторизация: число xmm/ymm инструкций в горячих функциях
+  bench-normal: 59
+  bench: 48

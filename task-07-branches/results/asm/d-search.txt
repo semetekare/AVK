@@ -1,0 +1,98 @@
+### lb_classic
+"lb_classic":
+.L4:
+	mov	eax, ecx
+	sub	eax, edx
+	sar	eax
+	add	eax, edx
+	movsxd	rdi, eax
+	cmp	DWORD PTR [r8+rdi*4], r9d
+	jl	.L14
+	mov	ecx, eax
+	add	esi, 1
+	cmp	edx, ecx
+	jl	.L4
+
+### lb_branchless
+"lb_branchless":
+.L18:
+	mov	edx, eax
+	sar	edx
+	lea	ecx, [rsi+rdx]
+	movsxd	rcx, ecx
+	cmp	DWORD PTR -4[r8+rcx*4], r9d
+	mov	ecx, r10d
+	cmovl	ecx, edx
+	sub	eax, edx
+	add	edi, 1
+	add	esi, ecx
+	cmp	eax, 1
+	jg	.L18
+.L17:
+	cmp	DWORD PTR [rax], r9d
+	mov	edx, 2147483647
+	setl	al
+	movzx	eax, al
+	add	eax, esi
+	cmp	r11d, eax
+	jg	.L24
+
+### lb_prefetch
+"lb_prefetch":
+.L69:
+	movsxd	rcx, ecx
+	cmp	DWORD PTR -4[r11+rcx*4], ebx
+	cmovge	edx, ebp
+	add	r10d, 1
+	add	esi, edx
+	cmp	eax, 1
+	jle	.L91
+	cmp	edi, r9d
+	jnb	.L64
+	movsxd	rdi, edi
+	lea	rdi, [r11+rdi*4]
+	test	r12d, r12d
+	je	.L65
+	cmp	r12d, 1
+	je	.L66
+	prefetcht0	[rdi]
+	cmp	r8d, r9d
+	jnb	.L69
+	movsxd	r8, r8d
+	lea	rdi, [r11+r8*4]
+.L74:
+	prefetcht0	[rdi]
+	jmp	.L69
+
+### lb_eytzinger
+"lb_eytzinger":
+.L40:
+	cdqe
+	mov	edx, DWORD PTR -4[r9+rax*4]
+	xor	eax, eax
+	cmp	edx, r10d
+	setl	al
+	cmovge	edi, edx
+	add	r8d, 1
+	add	eax, ecx
+	cmp	esi, eax
+	jl	.L34
+.L47:
+	lea	ecx, [rax+rax]
+	lea	edx, -1[rcx]
+	cmp	edx, esi
+	jnb	.L35
+	movsxd	rdx, edx
+	lea	rdx, [r9+rdx*4]
+	test	r11d, r11d
+	je	.L36
+	cmp	r11d, 1
+	je	.L37
+	prefetcht0	[rdx]
+	cmp	ecx, esi
+	jnb	.L40
+	movsxd	rdx, ecx
+	lea	rdx, [r9+rdx*4]
+.L45:
+	prefetcht0	[rdx]
+	jmp	.L40

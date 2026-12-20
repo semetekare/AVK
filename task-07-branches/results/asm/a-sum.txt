@@ -1,0 +1,56 @@
+### a_sum_if, обычная сборка (атрибут функции держит ветку сам)
+"a_sum_if":
+.L4:
+	movsxd	rdx, DWORD PTR [rax]
+	cmp	edi, edx
+	jle	.L3
+	add	rcx, rdx
+.L3:
+	add	rax, 4
+	cmp	rax, rsi
+
+### a_sum_tern
+"a_sum_tern":
+.L11:
+	movsxd	rdx, DWORD PTR [rax]
+	mov	rsi, rdx
+	add	rdx, rcx
+	cmp	r8d, esi
+	cmovg	rcx, rdx
+	add	rax, 4
+	cmp	rax, rdi
+	jne	.L11
+
+### a_sum_arith
+"a_sum_arith":
+.L16:
+	mov	ecx, DWORD PTR [rdx]
+	mov	eax, r8d
+	add	rdx, 4
+	sub	eax, ecx
+	sub	eax, 1
+	sar	eax, 31
+	not	eax
+	and	eax, ecx
+	cdqe
+	add	rsi, rax
+	cmp	rdi, rdx
+	jne	.L16
+
+### a_sum_all
+"a_sum_all":
+.L21:
+	movsxd	rcx, DWORD PTR [rax]
+	add	rax, 4
+	add	rdx, rcx
+	cmp	rax, rsi
+	jne	.L21
+
+### a_sum_mul, отдельная серия, objdump -d -Mintel
+    2e00: movsxd rax,DWORD PTR [rdx]
+    2e03: cmp    r8d,eax
+    2e06: cmovle rax,rsi
+    2e0a: add    rdx,0x4
+    2e0e: add    rcx,rax
+    2e11: cmp    rdi,rdx
+    2e14: jne    2e00 <a_sum_mul+0x20>

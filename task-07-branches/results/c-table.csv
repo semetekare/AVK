@@ -1,0 +1,13 @@
+run,variant,dataset,ns_per_byte,checksum
+1,cmp,ascii,0.498980,9e3779b97f7e821d
+1,table,ascii,0.254966,9e3779b97f7e821d
+1,cmp,letters,0.498097,9e3779b97fca8255
+1,table,letters,0.254006,9e3779b97fca8255
+1,cmp,mixed,0.498066,9e3779b98011080f
+1,table,mixed,0.255877,9e3779b98011080f
+2,cmp,ascii,0.499468,9e3779b97f7e821d
+2,table,ascii,0.260841,9e3779b97f7e821d
+2,cmp,letters,0.498249,9e3779b97fca8255
+2,table,letters,0.254040,9e3779b97fca8255
+2,cmp,mixed,0.499555,9e3779b98011080f
+2,table,mixed,0.254911,9e3779b98011080f

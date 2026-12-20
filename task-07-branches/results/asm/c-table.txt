@@ -1,0 +1,106 @@
+### kernel_table_cmp
+"kernel_table_cmp":
+.L3:
+	movzx	edx, BYTE PTR [rax]
+	sub	edx, 97
+	cmp	dl, 25
+	setbe	dl
+	add	rax, 1
+	movzx	edx, dl
+	add	rcx, rdx
+	cmp	rsi, rax
+	jne	.L3
+
+### kernel_table_lut
+"kernel_table_lut":
+.L9:
+	movzx	ecx, BYTE PTR [rax]
+	add	rax, 1
+	movzx	ecx, BYTE PTR [rdi+rcx]
+	add	rdx, rcx
+	cmp	rsi, rax
+	jne	.L9
+
+### kernel_split_branchy
+"kernel_split_branchy":
+.L20:
+	mov	edx, DWORD PTR [r8]
+	movsxd	rax, DWORD PTR 4[r8]
+	test	edx, edx
+	jne	.L14
+	test	ecx, ecx
+	jle	.L15
+
+### kernel_split_partition
+"kernel_split_partition":
+.L54:
+	add	rax, 8
+	mov	DWORD PTR [r12+r9*8], 0
+	mov	DWORD PTR 4[r12+r9*8], esi
+	add	r9, 1
+	cmp	r11, rax
+	je	.L53
+.L30:
+	mov	edx, DWORD PTR [rax]
+	mov	esi, DWORD PTR 4[rax]
+	test	edx, edx
+	je	.L54
+	add	rax, 8
+	mov	DWORD PTR [rbx+r8*8], edx
+	mov	DWORD PTR 4[rbx+r8*8], esi
+	add	r8, 1
+	cmp	r11, rax
+	jne	.L30
+
+### kernel_inc_if
+"kernel_inc_if":
+.L74:
+	cmp	BYTE PTR [rax], 0
+	je	.L73
+	add	rcx, 1
+.L73:
+	add	rax, 1
+	cmp	rax, rdx
+	jne	.L74
+
+### kernel_inc_add
+"kernel_inc_add":
+.L79:
+	movzx	ecx, BYTE PTR [rax]
+	add	rax, 1
+	add	rdx, rcx
+	cmp	rax, rsi
+	jne	.L79
+
+### kernel_clear_if
+"kernel_clear_if":
+.L85:
+	cmp	BYTE PTR [rax], 0
+	je	.L89
+	mov	edx, 1
+	add	rax, 1
+	add	rcx, rdx
+	cmp	rax, rsi
+	jne	.L85
+
+### kernel_clear_mul
+"kernel_clear_mul":
+.L92:
+	cmp	BYTE PTR [rdx], 0
+	cmovne	rax, rdi
+	add	rdx, 1
+	add	rax, 1
+	add	rcx, rax
+	cmp	rsi, rdx
+	jne	.L92
+
+### kernel_clear_tern
+"kernel_clear_tern":
+.L98:
+	add	rax, 1
+	cmp	BYTE PTR [rdx], 0
+	cmovne	rax, rdi
+	add	rdx, 1
+	add	rcx, rax
+	cmp	rdx, rsi
+	jne	.L98

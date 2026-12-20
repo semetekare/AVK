@@ -1,0 +1,109 @@
+### absdiff_if
+"absdiff_if":
+	cmp	edi, esi
+	jl	.L2
+	mov	eax, edi
+	sub	eax, esi
+	ret
+.L2:
+	mov	eax, esi
+	sub	eax, edi
+	ret
+
+### absdiff_tern
+"absdiff_tern":
+	sub	edi, esi
+	mov	eax, edi
+	neg	eax
+	cmovs	eax, edi
+	ret
+
+### absdiff_mask
+"absdiff_mask":
+	sub	edi, esi
+	mov	edx, edi
+	sar	edx, 31
+	xor	edi, edx
+	mov	eax, edi
+	sub	eax, edx
+	ret
+
+### relu_if
+"relu_if":
+	xor	eax, eax
+	test	edi, edi
+	cmovns	eax, edi
+	ret
+
+### relu_tern
+"relu_tern":
+	xor	eax, eax
+	test	edi, edi
+	cmovns	eax, edi
+	ret
+
+### relu_mask
+"relu_mask":
+	mov	eax, edi
+	sar	eax, 31
+	not	eax
+	and	eax, edi
+	ret
+
+### max_if
+"max_if":
+	cmp	edi, esi
+	jg	.L12
+	mov	eax, esi
+	ret
+.L12:
+	mov	eax, edi
+	ret
+
+### max_tern
+"max_tern":
+	cmp	esi, edi
+	mov	eax, edi
+	cmovge	eax, esi
+	ret
+
+### max_mask
+"max_mask":
+	mov	eax, edi
+	sub	eax, esi
+	cdq
+	and	edx, eax
+	mov	eax, edi
+	sub	eax, edx
+	ret
+
+### add_if
+"add_if":
+	test	rdi, rdi
+	je	.L15
+	test	esi, esi
+	jle	.L15
+	add	DWORD PTR [rdi], esi
+.L15:
+	ret
+
+### add_goto
+"add_goto":
+	test	esi, esi
+	jle	.L23
+	test	rdi, rdi
+	je	.L23
+	add	DWORD PTR [rdi], esi
+.L23:
+	ret
+
+### add_branchless
+"add_branchless":
+	test	rdi, rdi
+	je	.L25
+	xor	eax, eax
+	test	esi, esi
+	cmovs	esi, eax
+	add	DWORD PTR [rdi], esi
+.L25:
+	ret

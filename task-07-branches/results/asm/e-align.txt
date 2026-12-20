@@ -1,0 +1,8 @@
+### e_hot_plain при -falign-functions=1
+0000000000001c65 <e_hot_plain>:
+### e_hot_plain при -falign-functions=64
+0000000000001fc0 <e_hot_plain>:
+
+### nop в бинарнике (выравнивание раздувает код)
+align1: 45
+align64: 143
