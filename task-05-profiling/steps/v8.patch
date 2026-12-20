@@ -1,0 +1,68 @@
+--- heat.c
++++ heat.c
+@@ -2 +2 @@
+- * heat_v7_metal_byte.c - шаг 7: metal хранится байтом, а не int.
++ * heat_v8_coeff_arrays.c - шаг 8: четыре массива готовых коэффициентов.
+@@ -49,2 +48,0 @@
+-/* Таблица вместо ветвления: metal[k] равен 0 или 1, поэтому alpha берется
+- * индексированием. Обе константы те же, результат тот же бит в бит. */
+@@ -93,3 +91,3 @@
+-/* Не встраиваем: иначе perf покажет все время в main. */
+-__attribute__((noinline))
+-static void step(const float *cur, float *next, const uint8_t *metal, int n) {
++/* Коэффициенты зависят только от metal[], поэтому считаются один раз. */
++static void init_coefficients(const uint8_t *metal, int n, float *cn, float *cs,
++                              float *cw, float *ce) {
+@@ -99 +96,0 @@
+-
+@@ -106,4 +103,15 @@
+-            float cn = 0.5f * (am + an);
+-            float cs = 0.5f * (am + as);
+-            float cw = 0.5f * (am + aw);
+-            float ce = 0.5f * (am + ae);
++            cn[k] = 0.5f * (am + an);
++            cs[k] = 0.5f * (am + as);
++            cw[k] = 0.5f * (am + aw);
++            ce[k] = 0.5f * (am + ae);
++        }
++    }
++}
++
++/* Не встраиваем: иначе perf покажет все время в main. */
++__attribute__((noinline))
++static void step(const float *cur, float *next, const float *cn, const float *cs,
++                 const float *cw, const float *ce, int n) {
++    for (int i = 1; i < n - 1; i++) {
++        for (int j = 1; j < n - 1; j++) {
++            size_t k = (size_t)i * (size_t)n + (size_t)j;
+@@ -113,4 +121,4 @@
+-                + cn * (cur[k - 1] - v)
+-                + cs * (cur[k + 1] - v)
+-                + cw * (cur[k - (size_t)n] - v)
+-                + ce * (cur[k + (size_t)n] - v);
++                + cn[k] * (cur[k - 1] - v)
++                + cs[k] * (cur[k + 1] - v)
++                + cw[k] * (cur[k - (size_t)n] - v)
++                + ce[k] * (cur[k + (size_t)n] - v);
+@@ -245 +253,5 @@
+-    if (!cur || !next || !metal) {
++    float *cn = malloc(cells * sizeof *cn);
++    float *cs = malloc(cells * sizeof *cs);
++    float *cw = malloc(cells * sizeof *cw);
++    float *ce = malloc(cells * sizeof *ce);
++    if (!cur || !next || !metal || !cn || !cs || !cw || !ce) {
+@@ -249,0 +262,4 @@
++        free(cn);
++        free(cs);
++        free(cw);
++        free(ce);
+@@ -253,0 +270 @@
++    init_coefficients(metal, n, cn, cs, cw, ce);
+@@ -274 +291 @@
+-        step(cur, next, metal, n);
++        step(cur, next, cn, cs, cw, ce, n);
+@@ -294,0 +312,4 @@
++    free(cn);
++    free(cs);
++    free(cw);
++    free(ce);

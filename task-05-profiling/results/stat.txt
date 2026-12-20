@@ -1,0 +1,20 @@
+# baseline, исправленная версия
+# perf 7.3.8-1, ядро 7.3.6-arch1-2
+# команда: perf stat -r 5 -e task-clock,cycles:u,instructions:u,branches:u,branch-misses:u,cache-references:u,cache-misses:u,page-faults taskset -c 2 /home/vdo/MAGA/Архитектура вычислительных комплексов/perf-course/.cache/task05/heat_fixed --n 2048 --steps 200
+# perf_event_paranoid = 2, события только :u
+# load average перед запуском: 1.04 1.50 1.83
+
+ Performance counter stats for 'taskset -c 2 /home/vdo/MAGA/Архитектура вычислительных комплексов/perf-course/.cache/task05/heat_fixed --n 2048 --steps 200 --out /dev/null' (5 runs):
+
+          31259.59 msec task-clock:u                                                            ( +-  0.79% )
+      153369513429      cycles:u                                                                ( +-  0.70% )  (83.33%)
+       46365610592      instructions:u                                                          ( +-  0.02% )  (83.33%)
+        6169597502      branches:u                                                              ( +-  0.04% )  (83.34%)
+        1282170280      branch-misses:u                                                         ( +-  0.10% )  (83.33%)
+       17914147059      cache-references:u                                                      ( +-  1.56% )  (83.34%)
+         641417948      cache-misses:u                                                          ( +-  6.39% )  (83.33%)
+              1182      page-faults:u                                                           ( +-  0.02% )
+
+      31.263624465 +- 0.247465208 seconds time elapsed  ( +-  0.79% )
+
+# load average после запуска: 1.64 1.59 1.81

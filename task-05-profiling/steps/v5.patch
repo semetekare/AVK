@@ -1,0 +1,58 @@
+--- heat.c
++++ heat.c
+@@ -2 +2 @@
+- * heat_v4_stats_order.c - шаг 4: статистика обходит сетку по строкам.
++ * heat_v5_stats_fused.c - шаг 5: статистика за один проход по сетке.
+@@ -117 +117,4 @@
+-/* Не встраиваем: хотим видеть отдельную долю времени в perf. */
++/* Не встраиваем: хотим видеть отдельную долю времени в perf.
++ * Один проход по сетке вместо трех: сумма, максимум и гистограмма
++ * считаются в одном цикле, поэтому сетка читается из памяти один раз,
++ * а не три. */
+@@ -119 +122 @@
+-static double total_heat(const float *t, int n) {
++static void statistics(const float *t, int n, struct stats *st) {
+@@ -121,11 +123,0 @@
+-
+-    for (int i = 1; i < n - 1; i++) {
+-        for (int j = 1; j < n - 1; j++)
+-            total += t[(size_t)i * (size_t)n + (size_t)j];
+-    }
+-    return total;
+-}
+-
+-/* Не встраиваем: хотим видеть отдельную долю времени в perf. */
+-__attribute__((noinline))
+-static float max_temp(const float *t, int n) {
+@@ -132,0 +125 @@
++    int hist[HIST_BINS];
+@@ -134,13 +126,0 @@
+-    for (int i = 1; i < n - 1; i++) {
+-        for (int j = 1; j < n - 1; j++) {
+-            float v = t[(size_t)i * (size_t)n + (size_t)j];
+-            if (v > tmax)
+-                tmax = v;
+-        }
+-    }
+-    return tmax;
+-}
+-
+-/* Не встраиваем: хотим видеть отдельную долю времени в perf. */
+-__attribute__((noinline))
+-static void temperature_hist(const float *t, int n, int *hist) {
+@@ -175,0 +156,4 @@
++
++            total += v;
++            if (v > tmax)
++                tmax = v;
+@@ -177,0 +162,5 @@
++
++    st->total = total;
++    st->tmax = tmax;
++    for (int b = 0; b < HIST_BINS; b++)
++        st->hist[b] = hist[b];
+@@ -291,3 +280 @@
+-            st.total = total_heat(cur, n);
+-            st.tmax = max_temp(cur, n);
+-            temperature_hist(cur, n, st.hist);
++            statistics(cur, n, &st);

@@ -1,0 +1,10 @@
+--- heat.c
++++ heat.c
+@@ -2 +2,2 @@
+- * heat_v7_metal_byte.c - шаг 7: metal хранится байтом, а не int.
++ * heat_v8b_restrict_early.c - restrict до появления массивов коэффициентов.
++ * Проверка гипотезы: даст ли restrict что-нибудь, пока цикл не векторизуется.
+@@ -95 +96,2 @@
+-static void step(const float *cur, float *next, const uint8_t *metal, int n) {
++static void step(const float *restrict cur, float *restrict next,
++                 const uint8_t *restrict metal, int n) {

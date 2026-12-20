@@ -1,0 +1,17 @@
+--- heat.c
++++ heat.c
+@@ -2 +2 @@
+- * heat_v6_alpha_table.c - шаг 6: alpha по таблице, без ветвления.
++ * heat_v7_metal_byte.c - шаг 7: metal хранится байтом, а не int.
+@@ -78 +78 @@
+-static void init_materials(int *metal, size_t cells) {
++static void init_materials(uint8_t *metal, size_t cells) {
+@@ -81 +81 @@
+-        metal[k] = (int)(rng_next(&state) & 1u);
++        metal[k] = (uint8_t)(rng_next(&state) & 1u);
+@@ -95 +95 @@
+-static void step(const float *cur, float *next, const int *metal, int n) {
++static void step(const float *cur, float *next, const uint8_t *metal, int n) {
+@@ -244 +244 @@
+-    int *metal = malloc(cells * sizeof *metal);
++    uint8_t *metal = malloc(cells * sizeof *metal);

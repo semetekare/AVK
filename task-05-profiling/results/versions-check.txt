@@ -1,0 +1,12 @@
+== проверка версий: оба контрольных прогона
+v1_baseline          512x100 и 2048x200: OK
+v2_loop_order        512x100 и 2048x200: OK
+v3_swap              512x100 и 2048x200: OK
+v4_stats_order       512x100 и 2048x200: OK
+v5_stats_fused       512x100 и 2048x200: OK
+v6_alpha_table       512x100 и 2048x200: OK
+v7_metal_byte        512x100 и 2048x200: OK
+v8_coeff_arrays      512x100 и 2048x200: OK
+v8b_restrict_early   512x100 и 2048x200: OK
+v9_restrict          512x100 и 2048x200: OK
+v10_prefetch         512x100 и 2048x200: OK

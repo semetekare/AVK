@@ -1,0 +1,137 @@
+# счетчики по версиям, n=1024 steps=100, taskset -c 2, повторов 3
+# события: cycles:u,instructions:u,L1-dcache-loads:u,L1-dcache-load-misses:u,dTLB-load-misses:u,branches:u,branch-misses:u
+# load average: 1.76 1.69 1.82
+
+## v1_baseline
+
+ Performance counter stats for 'taskset -c 2 /home/vdo/MAGA/Архитектура вычислительных комплексов/perf-course/.cache/task05/versions/heat_v1_baseline --n 1024 --steps 100 --out /dev/null' (3 runs):
+
+       18701495575      cycles:u                                                                ( +-  0.12% )  (71.43%)
+        5809861539      instructions:u                                                          ( +-  0.32% )  (71.42%)
+        3207805694      L1-dcache-loads:u                                                       ( +-  0.54% )  (71.42%)
+        1133962758      L1-dcache-load-misses:u                                                 ( +-  0.35% )  (71.43%)
+           2002451      dTLB-load-misses:u                                                      ( +- 96.69% )  (71.42%)
+         761545151      branches:u                                                              ( +-  0.56% )  (71.44%)
+         160936382      branch-misses:u                                                         ( +-  0.33% )  (71.44%)
+
+       3.816347005 +- 0.004505547 seconds time elapsed  ( +-  0.12% )
+
+
+## v2_loop_order
+
+ Performance counter stats for 'taskset -c 2 /home/vdo/MAGA/Архитектура вычислительных комплексов/perf-course/.cache/task05/versions/heat_v2_loop_order --n 1024 --steps 100 --out /dev/null' (3 runs):
+
+        5952679341      cycles:u                                                                ( +-  0.13% )  (71.35%)
+        5476417814      instructions:u                                                          ( +-  0.19% )  (71.35%)
+        2406840918      L1-dcache-loads:u                                                       ( +-  0.06% )  (71.44%)
+          68214024      L1-dcache-load-misses:u                                                 ( +-  0.88% )  (71.52%)
+             28572      dTLB-load-misses:u                                                      ( +-  6.00% )  (71.52%)
+         778152235      branches:u                                                              ( +-  0.35% )  (71.45%)
+         161880397      branch-misses:u                                                         ( +-  0.07% )  (71.37%)
+
+       1.216546284 +- 0.003565034 seconds time elapsed  ( +-  0.29% )
+
+
+## v5_stats_fused
+
+ Performance counter stats for 'taskset -c 2 /home/vdo/MAGA/Архитектура вычислительных комплексов/perf-course/.cache/task05/versions/heat_v5_stats_fused --n 1024 --steps 100 --out /dev/null' (3 runs):
+
+        5197499886      cycles:u                                                                ( +-  0.05% )  (71.39%)
+        5359364676      instructions:u                                                          ( +-  0.09% )  (71.40%)
+        2349808843      L1-dcache-loads:u                                                       ( +-  0.03% )  (71.38%)
+          24527401      L1-dcache-load-misses:u                                                 ( +-  0.20% )  (71.44%)
+             30671      dTLB-load-misses:u                                                      ( +-  1.30% )  (71.53%)
+         747317572      branches:u                                                              ( +-  0.07% )  (71.48%)
+         160317848      branch-misses:u                                                         ( +-  0.16% )  (71.39%)
+
+       1.065096289 +- 0.001625760 seconds time elapsed  ( +-  0.15% )
+
+
+## v6_alpha_table
+
+ Performance counter stats for 'taskset -c 2 /home/vdo/MAGA/Архитектура вычислительных комплексов/perf-course/.cache/task05/versions/heat_v6_alpha_table --n 1024 --steps 100 --out /dev/null' (3 runs):
+
+        1094835521      cycles:u                                                                ( +-  0.08% )  (71.17%)
+        4473133082      instructions:u                                                          ( +-  0.02% )  (71.17%)
+        1736503392      L1-dcache-loads:u                                                       ( +-  0.09% )  (71.19%)
+          28451307      L1-dcache-load-misses:u                                                 ( +-  0.25% )  (71.45%)
+             11398      dTLB-load-misses:u                                                      ( +-  0.97% )  (71.88%)
+         226156169      branches:u                                                              ( +-  0.25% )  (71.79%)
+            394454      branch-misses:u                                                         ( +-  1.01% )  (71.35%)
+
+       0.228967318 +- 0.000176011 seconds time elapsed  ( +-  0.08% )
+
+
+## v7_metal_byte
+
+ Performance counter stats for 'taskset -c 2 /home/vdo/MAGA/Архитектура вычислительных комплексов/perf-course/.cache/task05/versions/heat_v7_metal_byte --n 1024 --steps 100 --out /dev/null' (3 runs):
+
+         971670264      cycles:u                                                                ( +-  0.23% )  (71.43%)
+        4458912465      instructions:u                                                          ( +-  0.07% )  (71.50%)
+        1708812369      L1-dcache-loads:u                                                       ( +-  0.14% )  (71.49%)
+          16263005      L1-dcache-load-misses:u                                                 ( +-  0.29% )  (71.52%)
+              6708      dTLB-load-misses:u                                                      ( +- 16.39% )  (71.52%)
+         216932671      branches:u                                                              ( +-  0.31% )  (71.32%)
+            382705      branch-misses:u                                                         ( +-  1.18% )  (71.22%)
+
+       0.202865905 +- 0.000486246 seconds time elapsed  ( +-  0.24% )
+
+
+## v8_coeff_arrays
+
+ Performance counter stats for 'taskset -c 2 /home/vdo/MAGA/Архитектура вычислительных комплексов/perf-course/.cache/task05/versions/heat_v8_coeff_arrays --n 1024 --steps 100 --out /dev/null' (3 runs):
+
+         691919858      cycles:u                                                                ( +-  0.60% )  (70.92%)
+        2710814805      instructions:u                                                          ( +-  0.26% )  (71.59%)
+        1065614636      L1-dcache-loads:u                                                       ( +-  1.60% )  (71.72%)
+          48549635      L1-dcache-load-misses:u                                                 ( +-  3.35% )  (71.72%)
+            268323      dTLB-load-misses:u                                                      ( +-  3.39% )  (71.72%)
+         185983974      branches:u                                                              ( +-  3.79% )  (71.50%)
+            363326      branch-misses:u                                                         ( +-  9.87% )  (70.83%)
+
+       0.149673454 +- 0.001517526 seconds time elapsed  ( +-  1.01% )
+
+
+## v8b_restrict_early
+
+ Performance counter stats for 'taskset -c 2 /home/vdo/MAGA/Архитектура вычислительных комплексов/perf-course/.cache/task05/versions/heat_v8b_restrict_early --n 1024 --steps 100 --out /dev/null' (3 runs):
+
+         992472340      cycles:u                                                                ( +-  0.04% )  (70.89%)
+        4246503379      instructions:u                                                          ( +-  0.16% )  (71.01%)
+         969174157      L1-dcache-loads:u                                                       ( +-  0.24% )  (71.47%)
+          18765616      L1-dcache-load-misses:u                                                 ( +-  0.50% )  (71.85%)
+              7541      dTLB-load-misses:u                                                      ( +-  2.17% )  (71.85%)
+         129964358      branches:u                                                              ( +-  1.57% )  (71.70%)
+            296722      branch-misses:u                                                         ( +-  3.10% )  (71.23%)
+
+       0.206552270 +- 0.000312589 seconds time elapsed  ( +-  0.15% )
+
+
+## v9_restrict
+
+ Performance counter stats for 'taskset -c 2 /home/vdo/MAGA/Архитектура вычислительных комплексов/perf-course/.cache/task05/versions/heat_v9_restrict --n 1024 --steps 100 --out /dev/null' (3 runs):
+
+         444162902      cycles:u                                                                ( +-  0.69% )  (71.49%)
+        1170878811      instructions:u                                                          ( +-  0.58% )  (71.48%)
+         393387744      L1-dcache-loads:u                                                       ( +-  0.65% )  (71.50%)
+          51144670      L1-dcache-load-misses:u                                                 ( +-  1.03% )  (71.49%)
+            254951      dTLB-load-misses:u                                                      ( +-  0.42% )  (71.48%)
+         152434243      branches:u                                                              ( +-  2.18% )  (71.27%)
+            378507      branch-misses:u                                                         ( +-  6.04% )  (71.27%)
+
+       0.097639875 +- 0.000430467 seconds time elapsed  ( +-  0.44% )
+
+
+## v10_prefetch
+
+ Performance counter stats for 'taskset -c 2 /home/vdo/MAGA/Архитектура вычислительных комплексов/perf-course/.cache/task05/versions/heat_v10_prefetch --n 1024 --steps 100 --out /dev/null' (3 runs):
+
+         740470841      cycles:u                                                                ( +-  0.07% )  (71.25%)
+        3473366742      instructions:u                                                          ( +-  0.10% )  (71.23%)
+        1124116241      L1-dcache-loads:u                                                       ( +-  0.55% )  (71.21%)
+          51195672      L1-dcache-load-misses:u                                                 ( +-  0.18% )  (71.21%)
+            259101      dTLB-load-misses:u                                                      ( +-  0.38% )  (71.53%)
+         338867395      branches:u                                                              ( +-  0.37% )  (71.93%)
+            423464      branch-misses:u                                                         ( +-  1.67% )  (71.64%)
+
+       0.160003071 +- 0.000157203 seconds time elapsed  ( +-  0.10% )

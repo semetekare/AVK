@@ -1,0 +1,17 @@
+--- heat.c
++++ heat.c
+@@ -1,0 +2,2 @@
++ * heat_v1_baseline.c - baseline задания 5: heat.c с исправленным накоплением.
++ *
+@@ -50 +52,5 @@
+-    float total;
++    /* Исправление ошибки задания: сумма температур накапливается в double.
++     * На 2048 внутренних ячеек около 4.2e6, сумма порядка 2e8, а float
++     * хранит 7 значащих цифр. Ошибка накопления доходила до 3e2, это 1e-5
++     * относительно при допуске 1e-6. Модель и порядок обхода не меняются. */
++    double total;
+@@ -109,2 +115,2 @@
+-static float total_heat(const float *t, int n) {
+-    float total = 0.0f;
++static double total_heat(const float *t, int n) {
++    double total = 0.0;

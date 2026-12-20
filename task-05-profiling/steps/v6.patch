@@ -1,0 +1,21 @@
+--- heat.c
++++ heat.c
+@@ -2 +2 @@
+- * heat_v5_stats_fused.c - шаг 5: статистика за один проход по сетке.
++ * heat_v6_alpha_table.c - шаг 6: alpha по таблице, без ветвления.
+@@ -47,0 +48,4 @@
++
++/* Таблица вместо ветвления: metal[k] равен 0 или 1, поэтому alpha берется
++ * индексированием. Обе константы те же, результат тот же бит в бит. */
++static const float ALPHA_BY_METAL[2] = { ALPHA_POLYMER, ALPHA_METAL };
+@@ -96,5 +100,5 @@
+-            float am = metal[k] ? ALPHA_METAL : ALPHA_POLYMER;
+-            float an = metal[k - 1] ? ALPHA_METAL : ALPHA_POLYMER;
+-            float as = metal[k + 1] ? ALPHA_METAL : ALPHA_POLYMER;
+-            float aw = metal[k - (size_t)n] ? ALPHA_METAL : ALPHA_POLYMER;
+-            float ae = metal[k + (size_t)n] ? ALPHA_METAL : ALPHA_POLYMER;
++            float am = ALPHA_BY_METAL[metal[k]];
++            float an = ALPHA_BY_METAL[metal[k - 1]];
++            float as = ALPHA_BY_METAL[metal[k + 1]];
++            float aw = ALPHA_BY_METAL[metal[k - (size_t)n]];
++            float ae = ALPHA_BY_METAL[metal[k + (size_t)n]];
